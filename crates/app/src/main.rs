@@ -66,7 +66,24 @@ pub(crate) fn build_root(storage: &Storage, window: &mut Window, cx: &mut App) -
     cx.new(|cx| gpui_component::Root::new(shell, window, cx))
 }
 
+/// glibc keeps freed memory in per-thread arenas and, after the first big free, raises its
+/// mmap threshold so later big buffers come from those arenas too. The full-screen
+/// background redraws into multi-megabyte buffers on worker threads, so each time the full
+/// player opened, memory grew by tens of MB and was never returned. Pinning the threshold
+/// makes big buffers get their own mapping, which goes back to the OS when freed.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+fn tame_malloc() {
+    // SAFETY: mallopt only tunes the allocator; it runs before any other thread starts.
+    unsafe {
+        libc::mallopt(libc::M_MMAP_THRESHOLD, 1 << 20);
+    }
+}
+
+#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
+fn tame_malloc() {}
+
 fn main() {
+    tame_malloc();
     console::init_logger();
     let storage = Storage::open_default();
     if let Some(path) = storage.path() {

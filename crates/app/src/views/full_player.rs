@@ -74,6 +74,11 @@ impl FullPlayer {
         }
     }
 
+    /// Called as the player closes, before it is dropped: frees the background's GPU images.
+    pub fn release(&mut self, cx: &mut Context<Self>) {
+        self.background.update(cx, |background, cx| background.release(cx));
+    }
+
     fn seek_to(&mut self, x: Pixels, cx: &mut Context<Self>) {
         let f = fraction(self.seek_bounds.get(), x);
         self.player.update(cx, |p, cx| {

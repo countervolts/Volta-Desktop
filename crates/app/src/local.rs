@@ -99,6 +99,14 @@ impl AppState {
                         state.local.library = Some(Arc::new(library));
                         if !open {
                             state.notify(message, NoticeKind::Info, cx);
+                            if state.local.active {
+                                // A refresh: show what the new scan found.
+                                if state.route().page == crate::app_state::Page::Home {
+                                    state.load_home(cx);
+                                } else {
+                                    state.load_page(cx);
+                                }
+                            }
                         }
                         if open && has_tracks {
                             state.open_local_library(cx);

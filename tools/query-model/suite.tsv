@@ -1,0 +1,130 @@
+# group<TAB>query<TAB>expected plan (none = ordinary search). Written by hand; never used for training.
+classic	songs from 2019	kind=songs years=2019-2019
+classic	longest album	kind=albums order=longest
+classic	most played songs	kind=songs order=mostplayed
+classic	albums from the 90s	kind=albums years=1990-1999
+classic	2005 albums	kind=albums years=2005-2005
+classic	shortest track ever	kind=songs order=shortest
+classic	newest records	kind=albums order=newest
+classic	oldest songs in my library	kind=songs order=oldest
+classic	what are my top tracks	kind=songs order=mostplayed
+classic	beatles albums from 1969	kind=albums years=1969-1969 text=beatles
+classic	show me songs before 1980	kind=songs years=0-1979
+classic	tracks since 2015	kind=songs years=2015-9999
+classic	lps from the seventies	kind=albums years=1970-1979
+classic	latest releases	kind=albums order=newest
+classic	songs between 1995 and 2000	kind=songs years=1995-2000
+classic	best albums of the 2010s	kind=albums order=mostplayed years=2010-2019
+classic	longest song by pink floyd	kind=songs order=longest text=pink_floyd
+classic	albums 80's	kind=albums years=1980-1989
+classic	most recently added albums	kind=albums order=newest
+classic	shortest albums from the 60s	kind=albums order=shortest years=1960-1969
+classic	oldest albums	kind=albums order=oldest
+classic	tracks until 1975	kind=songs years=0-1975
+classic	albums after 2010	kind=albums years=2011-9999
+classic	songs from the eighties	kind=songs years=1980-1989
+classic	newest tracks by radiohead	kind=songs order=newest text=radiohead
+classic	longest tracks from 1999	kind=songs order=longest years=1999-1999
+classic	most played albums since 2020	kind=albums order=mostplayed years=2020-9999
+classic	show me the longest songs	kind=songs order=longest
+classic	lonest recrods since 2010	kind=albums order=longest years=2010-9999
+classic	songz from 1994	kind=songs years=1994-1994
+newfeat	my favorite songs	kind=songs fav=1
+newfeat	favorites	kind=songs fav=1
+newfeat	favorite albums	kind=albums fav=1
+newfeat	starred tracks	kind=songs fav=1
+newfeat	liked albums from the 2000s	kind=albums fav=1 years=2000-2009
+newfeat	never played albums	kind=albums unp=1
+newfeat	unplayed songs	kind=songs unp=1
+newfeat	songs i havent listened to	kind=songs unp=1
+newfeat	songs over 5 minutes	kind=songs min=300
+newfeat	tracks under 3 minutes	kind=songs max=180
+newfeat	songs longer than 10 minutes	kind=songs min=600
+newfeat	songs shorter than 90 seconds	kind=songs max=90
+newfeat	albums over 2 hours	kind=albums min=7200
+newfeat	top 10 songs	kind=songs order=mostplayed limit=10
+newfeat	20 newest albums	kind=albums order=newest limit=20
+newfeat	top 5 albums	kind=albums order=mostplayed limit=5
+newfeat	10 longest songs	kind=songs order=longest limit=10
+newfeat	songs from last year	kind=songs years=2025-2025
+newfeat	albums from this year	kind=albums years=2026-2026
+newfeat	newest songs from this year	kind=songs order=newest years=2026-2026
+newfeat	top artists	kind=artists order=mostplayed
+newfeat	favorite artists	kind=artists fav=1
+newfeat	bands from the 70s	kind=artists years=1970-1979
+newfeat	most played songs under 4 minutes	kind=songs order=mostplayed max=240
+newfeat	never played songs over 6 minutes	kind=songs unp=1 min=360
+newfeat	my favorite albums from last year	kind=albums fav=1 years=2025-2025
+newfeat	favourite tunes	kind=songs fav=1
+newfeat	not played albums before 2000	kind=albums unp=1 years=0-1999
+newfeat	top 3 favorite songs	kind=songs order=mostplayed fav=1 limit=3
+lang	canciones más escuchadas	kind=songs order=mostplayed
+lang	álbumes de los 90	kind=albums years=1990-1999
+lang	las canciones más largas	kind=songs order=longest
+lang	mis canciones favoritas	kind=songs fav=1
+lang	discos nunca escuchados	kind=albums unp=1
+lang	canciones de menos de 3 minutos	kind=songs max=180
+lang	chansons les plus écoutées	kind=songs order=mostplayed
+lang	albums des années 80	kind=albums years=1980-1989
+lang	mes morceaux favoris	kind=songs fav=1
+lang	les albums les plus récents	kind=albums order=newest
+lang	morceaux de plus de 5 minutes	kind=songs min=300
+lang	meistgespielte lieder	kind=songs order=mostplayed
+lang	alben aus den 90ern	kind=albums years=1990-1999
+lang	die längsten songs	kind=songs order=longest
+lang	ungespielte alben	kind=albums unp=1
+lang	lieder über 4 minuten	kind=songs min=240
+lang	músicas mais ouvidas	kind=songs order=mostplayed
+lang	álbuns dos anos 80	kind=albums years=1980-1989
+lang	minhas músicas favoritas	kind=songs fav=1
+lang	canzoni più ascoltate	kind=songs order=mostplayed
+lang	album degli anni 90	kind=albums years=1990-1999
+lang	le mie canzoni preferite	kind=songs fav=1
+lang	canzoni più lunghe	kind=songs order=longest
+lang	discos más antiguos	kind=albums order=oldest
+lang	albums les plus anciens	kind=albums order=oldest
+synonym	freshest albums	kind=albums order=newest
+synonym	biggest hits of the 80s	kind=songs order=mostplayed years=1980-1989
+synonym	lengthiest tracks	kind=songs order=longest
+synonym	briefest songs	kind=songs order=shortest
+synonym	tunes from 1985	kind=songs years=1985-1985
+synonym	records from the sixties	kind=albums years=1960-1969
+synonym	hottest singles	kind=songs order=mostplayed
+synonym	earliest albums	kind=albums order=oldest
+synonym	quickest songs	kind=songs order=shortest
+synonym	just added albums	kind=albums order=newest
+synonym	discs from 1977	kind=albums years=1977-1977
+synonym	most streamed tracks	kind=songs order=mostplayed
+synonym	newest bangers	kind=songs order=newest
+synonym	projects from 2012	kind=albums years=2012-2012
+synonym	heaviest rotation songs	kind=songs order=mostplayed
+plain	radiohead	none
+plain	blink 182	none
+plain	1999	none
+plain	the 1975	none
+plain	kendrick lamar	none
+plain	bohemian rhapsody	none
+plain	the longest day	none
+plain	new order	none
+plain	old town road	none
+plain	21 savage	none
+plain	50 cent	none
+plain	7 rings	none
+plain	last christmas	none
+plain	this is america	none
+plain	5 seconds of summer	none
+plain	top gun	none
+plain	hotel california	none
+plain	10cc	none
+plain	rosalia	none
+plain	rammstein	none
+plain	greatest hits	none
+plain	30 seconds to mars	none
+plain	under pressure	none
+plain	over the rainbow	none
+plain	more than a feeling	none
+plain	favorite worst nightmare	none
+plain	never gonna give you up	none
+plain	love story	none
+plain	lose yourself	none
+plain	99 problems	none

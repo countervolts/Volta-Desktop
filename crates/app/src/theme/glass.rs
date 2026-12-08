@@ -57,3 +57,12 @@ pub fn dock(tokens: &Tokens, narrow: bool) -> Option<GlassParams> {
     glass.shadow[1] = if narrow { 20.0 } else { 24.0 };
     Some(glass)
 }
+
+/// The quick-search bar: the same material as the sidebar and dock, as a large floating
+/// card with the deepest shadow of the three.
+pub fn spotlight(tokens: &Tokens) -> Option<GlassParams> {
+    let mut glass = material(tokens)?;
+    glass.shadow[0] = 10.0;
+    glass.shadow[1] = 40.0;
+    Some(glass)
+}

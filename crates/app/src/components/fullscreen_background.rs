@@ -325,6 +325,24 @@ impl FullscreenBackground {
         }
     }
 
+    /// Frees every GPU image this view holds. Dropping the view alone does not: the sprite
+    /// atlas keeps an image until it is told to drop it, so each time the full player closed
+    /// its last frames and cover textures stayed resident and memory climbed with every open.
+    pub fn release(&mut self, cx: &mut gpui::App) {
+        for image in [self.frame.take(), self.retired.take()].into_iter().flatten() {
+            cx.drop_image(image, None);
+        }
+        for slot in [self.gpu_cover.take(), self.gpu_previous.take()] {
+            if let Some((_, image)) = slot {
+                cx.drop_image(image, None);
+            }
+        }
+        self.cover = None;
+        self.previous = None;
+        self.frame_timer = None;
+        self._load = None;
+    }
+
     fn load_cover(&mut self, cover_id: Option<String>, cx: &mut Context<Self>) {
         self.cover_id = cover_id.clone();
         let (Some(id), Some(client)) = (cover_id, self.state.read(cx).client_handle()) else { return };

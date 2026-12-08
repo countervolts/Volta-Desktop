@@ -160,9 +160,8 @@ fn metadata_field(m: &mut ParsedMetadata, key: &str, value: &str) {
         "albumartist" | "album artist" => m.album_artist = Some(clean),
         "composer" | "writer" => m.composer = join(&m.composer),
         "album" => m.album = Some(clean),
-        // The web only knows `track` and `year`, so Vorbis `TRACKNUMBER` and
-        // `DATE` are ignored there too (kept for identical ordering).
-        "track" => m.track = split_track(&clean),
+        // FLAC and Ogg store the position as `TRACKNUMBER` ("3" or "3/12").
+        "track" | "tracknumber" | "track number" | "tracknum" => m.track = split_track(&clean),
         "disc" | "discnumber" | "disc number" => m.disc_number = split_track(&clean),
         "year" => {
             if let Ok(year) = clean.chars().take(4).collect::<String>().parse::<f64>() {
@@ -598,6 +597,21 @@ fn metadata_order(value: Option<f64>) -> f64 {
     value.filter(|v| v.is_finite()).unwrap_or(f64::MAX)
 }
 
+#[cfg(test)]
+mod order_tests {
+    use super::leading_index;
+
+    #[test]
+    fn reads_the_position_from_a_file_name() {
+        assert_eq!(leading_index("03 - Hot Water Tank [Explicit]"), Some(3.0));
+        assert_eq!(leading_index("12. Intro"), Some(12.0));
+        assert_eq!(leading_index("07_Song"), Some(7.0));
+        assert_eq!(leading_index("1999"), None);
+        assert_eq!(leading_index("2 Chainz"), Some(2.0));
+        assert_eq!(leading_index("Intro"), None);
+    }
+}
+
 /// `compareMetadataTracks`.
 fn compare_tracks(a: &Song, b: &Song) -> Ordering {
     metadata_order(a.disc_number)
@@ -680,6 +694,17 @@ pub fn artwork_representatives(tracks: &[ScannedTrack], images: &[ScannedImage])
     indexes
 }
 
+/// The position a file name starts with: "03 - Hot Water Tank", "3. Intro", "07_Song".
+/// A bare year or other long number is not a position.
+fn leading_index(stem: &str) -> Option<f64> {
+    let digits: String = stem.trim_start().chars().take_while(|c| c.is_ascii_digit()).collect();
+    let rest = stem.trim_start()[digits.len()..].chars().next();
+    if digits.is_empty() || digits.len() > 3 || !matches!(rest, Some(' ' | '-' | '.' | '_' | ')')) {
+        return None;
+    }
+    digits.parse::<f64>().ok().filter(|n| *n > 0.0)
+}
+
 fn song_from(track: &ScannedTrack, metadata: &ParsedMetadata) -> Song {
     let name = track.path.rsplit('/').next().unwrap_or(&track.path);
     let stem = match name.rfind('.') {
@@ -700,7 +725,7 @@ fn song_from(track: &ScannedTrack, metadata: &ParsedMetadata) -> Song {
         album_artist: metadata.album_artist.clone(),
         composer: metadata.composer.clone(),
         album: metadata.album.clone(),
-        track: metadata.track,
+        track: metadata.track.or_else(|| leading_index(stem)),
         disc_number: metadata.disc_number,
         year: metadata.year,
         genre: metadata.genre.clone(),

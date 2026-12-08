@@ -1,0 +1,26 @@
+# Real queries with their roles, one per line, as word/TAG (no tag = plain text).
+# Tags: O F KS KA KR OL OS OP ON OO NUM BEFORE AFTER SINCE UNTIL FAV UNP QNUM MORE LESS UMIN USEC UHR RTHIS RLAST DEC1920..DEC2020
+# The app logs searches that found nothing to quick_search_misses.log in its data folder; label useful ones here and retrain.
+show/F me/F the/F longest/OL albums/KA
+play/F my/F favorite/FAV songs/KS
+songs/KS i/F havent/UNP played/UNP
+tracks/KS over/MORE 7/QNUM minutes/UMIN
+newest/ON albums/KA from/F 2024/NUM
+top/OP 25/QNUM songs/KS
+albums/KA from/F the/F 80s/NUM
+radiohead
+daft punk
+the/O longest/O day/O
+new/O order/O
+songs/KS from/F last/RLAST year/RLAST
+albums/KA from/F last/RLAST year/RLAST
+my/F favorite/FAV albums/KA from/F last/RLAST year/RLAST
+tracks/KS from/F this/RTHIS year/RTHIS
+longest/OL songs/KS from/F last/RLAST year/RLAST
+newest/ON albums/KA of/F this/RTHIS year/RTHIS
+songs/KS of/F last/RLAST year/RLAST
+heaviest/OP rotation/OP songs/KS
+lonest/OL recrods/KA since/SINCE 2010/NUM
+shortest/OS songs/KS from/F last/RLAST year/RLAST
+last/O christmas/O
+last/O resort/O

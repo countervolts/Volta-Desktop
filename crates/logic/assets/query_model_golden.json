@@ -1,0 +1,2289 @@
+[
+ {
+  "query": "songs from 2019",
+  "tags": [
+   "KS",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    2019,
+    2019
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "longest album",
+  "tags": [
+   "OL",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "most played songs",
+  "tags": [
+   "OP",
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums from the 90s",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1990,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "2005 albums",
+  "tags": [
+   "NUM",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2005,
+    2005
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "shortest track ever",
+  "tags": [
+   "OS",
+   "KS",
+   "F"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "shortest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "newest records",
+  "tags": [
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "oldest songs in my library",
+  "tags": [
+   "OO",
+   "KS",
+   "F",
+   "F",
+   "F"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "oldest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "what are my top tracks",
+  "tags": [
+   "F",
+   "F",
+   "F",
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "beatles albums from 1969",
+  "tags": [
+   "O",
+   "KA",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1969,
+    1969
+   ],
+   "text": "beatles",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "show me songs before 1980",
+  "tags": [
+   "F",
+   "F",
+   "KS",
+   "BEFORE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    0,
+    1979
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "tracks since 2015",
+  "tags": [
+   "KS",
+   "SINCE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    2015,
+    9999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "lps from the seventies",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "DEC1970"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1970,
+    1979
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "latest releases",
+  "tags": [
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs between 1995 and 2000",
+  "tags": [
+   "KS",
+   "F",
+   "NUM",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    1995,
+    2000
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "best albums of the 2010s",
+  "tags": [
+   "OP",
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "mostplayed",
+   "years": [
+    2010,
+    2019
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "longest song by pink floyd",
+  "tags": [
+   "OL",
+   "KS",
+   "F",
+   "O",
+   "O"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "pink floyd",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums 80's",
+  "tags": [
+   "KA",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1980,
+    1989
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "most recently added albums",
+  "tags": [
+   "ON",
+   "ON",
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "shortest albums from the 60s",
+  "tags": [
+   "OS",
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "shortest",
+   "years": [
+    1960,
+    1969
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "oldest albums",
+  "tags": [
+   "OO",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "oldest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "tracks until 1975",
+  "tags": [
+   "KS",
+   "UNTIL",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    0,
+    1975
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums after 2010",
+  "tags": [
+   "KA",
+   "AFTER",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2011,
+    9999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs from the eighties",
+  "tags": [
+   "KS",
+   "F",
+   "F",
+   "DEC1980"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    1980,
+    1989
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "newest tracks by radiohead",
+  "tags": [
+   "ON",
+   "KS",
+   "F",
+   "O"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "newest",
+   "years": null,
+   "text": "radiohead",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "longest tracks from 1999",
+  "tags": [
+   "OL",
+   "KS",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": [
+    1999,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "most played albums since 2020",
+  "tags": [
+   "O",
+   "OP",
+   "KA",
+   "SINCE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "mostplayed",
+   "years": [
+    2020,
+    9999
+   ],
+   "text": "most",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "show me the longest songs",
+  "tags": [
+   "F",
+   "F",
+   "F",
+   "OL",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "lonest recrods since 2010",
+  "tags": [
+   "OL",
+   "KA",
+   "SINCE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "longest",
+   "years": [
+    2010,
+    9999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songz from 1994",
+  "tags": [
+   "KS",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    1994,
+    1994
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "my favorite songs",
+  "tags": [
+   "F",
+   "FAV",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "favorites",
+  "tags": [
+   "FAV"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "favorite albums",
+  "tags": [
+   "FAV",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "starred tracks",
+  "tags": [
+   "FAV",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "liked albums from the 2000s",
+  "tags": [
+   "FAV",
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2000,
+    2009
+   ],
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "never played albums",
+  "tags": [
+   "UNP",
+   "UNP",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "unplayed songs",
+  "tags": [
+   "UNP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs i havent listened to",
+  "tags": [
+   "KS",
+   "F",
+   "UNP",
+   "UNP",
+   "UNP"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs over 5 minutes",
+  "tags": [
+   "KS",
+   "MORE",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": 300,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "tracks under 3 minutes",
+  "tags": [
+   "KS",
+   "LESS",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": 180,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs longer than 10 minutes",
+  "tags": [
+   "KS",
+   "MORE",
+   "MORE",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": 600,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "songs shorter than 90 seconds",
+  "tags": [
+   "KS",
+   "LESS",
+   "LESS",
+   "QNUM",
+   "USEC"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": 90,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums over 2 hours",
+  "tags": [
+   "KA",
+   "MORE",
+   "QNUM",
+   "UHR"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": 7200,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "top 10 songs",
+  "tags": [
+   "OP",
+   "QNUM",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": 10
+  }
+ },
+ {
+  "query": "20 newest albums",
+  "tags": [
+   "QNUM",
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": 20
+  }
+ },
+ {
+  "query": "top 5 albums",
+  "tags": [
+   "OP",
+   "QNUM",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": 5
+  }
+ },
+ {
+  "query": "10 longest songs",
+  "tags": [
+   "QNUM",
+   "OL",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": 10
+  }
+ },
+ {
+  "query": "songs from last year",
+  "tags": [
+   "KS",
+   "F",
+   "RLAST",
+   "RLAST"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    2025,
+    2025
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums from this year",
+  "tags": [
+   "KA",
+   "F",
+   "RTHIS",
+   "RTHIS"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2026,
+    2026
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "newest songs from this year",
+  "tags": [
+   "ON",
+   "KS",
+   "F",
+   "RTHIS",
+   "RTHIS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "newest",
+   "years": [
+    2026,
+    2026
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "top artists",
+  "tags": [
+   "OP",
+   "KR"
+  ],
+  "plan": {
+   "kind": "artists",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "favorite artists",
+  "tags": [
+   "FAV",
+   "KR"
+  ],
+  "plan": {
+   "kind": "artists",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "bands from the 70s",
+  "tags": [
+   "KR",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "artists",
+   "order": null,
+   "years": [
+    1970,
+    1979
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "most played songs under 4 minutes",
+  "tags": [
+   "OP",
+   "OP",
+   "KS",
+   "LESS",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": 240,
+   "limit": null
+  }
+ },
+ {
+  "query": "never played songs over 6 minutes",
+  "tags": [
+   "UNP",
+   "UNP",
+   "KS",
+   "MORE",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": 360,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "my favorite albums from last year",
+  "tags": [
+   "F",
+   "FAV",
+   "KA",
+   "F",
+   "RLAST",
+   "RLAST"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2025,
+    2025
+   ],
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "favourite tunes",
+  "tags": [
+   "FAV",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "not played albums before 2000",
+  "tags": [
+   "UNP",
+   "UNP",
+   "KA",
+   "BEFORE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    0,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "top 3 favorite songs",
+  "tags": [
+   "F",
+   "QNUM",
+   "FAV",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": 3
+  }
+ },
+ {
+  "query": "canciones más escuchadas",
+  "tags": [
+   "KS",
+   "OP",
+   "OP"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "álbumes de los 90",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1990,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "las canciones más largas",
+  "tags": [
+   "F",
+   "KS",
+   "OL",
+   "OL"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "mis canciones favoritas",
+  "tags": [
+   "F",
+   "KS",
+   "FAV"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "discos nunca escuchados",
+  "tags": [
+   "KA",
+   "UNP",
+   "UNP"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "canciones de menos de 3 minutos",
+  "tags": [
+   "KS",
+   "LESS",
+   "LESS",
+   "LESS",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": 180,
+   "limit": null
+  }
+ },
+ {
+  "query": "chansons les plus écoutées",
+  "tags": [
+   "KS",
+   "F",
+   "OP",
+   "OP"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums des années 80",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1980,
+    1989
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "mes morceaux favoris",
+  "tags": [
+   "F",
+   "KS",
+   "FAV"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "les albums les plus récents",
+  "tags": [
+   "F",
+   "KA",
+   "LESS",
+   "ON",
+   "ON"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "morceaux de plus de 5 minutes",
+  "tags": [
+   "KS",
+   "MORE",
+   "MORE",
+   "MORE",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": 300,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "meistgespielte lieder",
+  "tags": [
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "alben aus den 90ern",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1990,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "die längsten songs",
+  "tags": [
+   "F",
+   "OL",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "ungespielte alben",
+  "tags": [
+   "UNP",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": true,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "lieder über 4 minuten",
+  "tags": [
+   "KS",
+   "MORE",
+   "QNUM",
+   "UMIN"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": 240,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "músicas mais ouvidas",
+  "tags": [
+   "KS",
+   "OP",
+   "OP"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "álbuns dos anos 80",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1980,
+    1989
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "minhas músicas favoritas",
+  "tags": [
+   "F",
+   "KS",
+   "FAV"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "canzoni più ascoltate",
+  "tags": [
+   "KS",
+   "OP",
+   "OP"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "album degli anni 90",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1990,
+    1999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "le mie canzoni preferite",
+  "tags": [
+   "F",
+   "F",
+   "KS",
+   "FAV"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": null,
+   "text": "",
+   "fav": true,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "canzoni più lunghe",
+  "tags": [
+   "KS",
+   "OL",
+   "OL"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "discos más antiguos",
+  "tags": [
+   "KA",
+   "OO",
+   "OO"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "oldest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "albums les plus anciens",
+  "tags": [
+   "KA",
+   "F",
+   "OO",
+   "OO"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "oldest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "freshest albums",
+  "tags": [
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "biggest hits of the 80s",
+  "tags": [
+   "OP",
+   "KS",
+   "F",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": [
+    1980,
+    1989
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "lengthiest tracks",
+  "tags": [
+   "OL",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "longest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "briefest songs",
+  "tags": [
+   "OS",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "shortest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "tunes from 1985",
+  "tags": [
+   "KS",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": null,
+   "years": [
+    1985,
+    1985
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "records from the sixties",
+  "tags": [
+   "KA",
+   "F",
+   "F",
+   "DEC1960"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1960,
+    1969
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "hottest singles",
+  "tags": [
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "earliest albums",
+  "tags": [
+   "OO",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "oldest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "quickest songs",
+  "tags": [
+   "OS",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "shortest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "just added albums",
+  "tags": [
+   "ON",
+   "ON",
+   "KA"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "discs from 1977",
+  "tags": [
+   "KA",
+   "F",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    1977,
+    1977
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "most streamed tracks",
+  "tags": [
+   "OP",
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "newest bangers",
+  "tags": [
+   "ON",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "newest",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "projects from 2012",
+  "tags": [
+   "KA",
+   "SINCE",
+   "NUM"
+  ],
+  "plan": {
+   "kind": "albums",
+   "order": null,
+   "years": [
+    2012,
+    9999
+   ],
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "heaviest rotation songs",
+  "tags": [
+   "OP",
+   "OP",
+   "KS"
+  ],
+  "plan": {
+   "kind": "songs",
+   "order": "mostplayed",
+   "years": null,
+   "text": "",
+   "fav": false,
+   "unplayed": false,
+   "min_secs": null,
+   "max_secs": null,
+   "limit": null
+  }
+ },
+ {
+  "query": "radiohead",
+  "tags": [
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "blink 182",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "1999",
+  "tags": [
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "the 1975",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "kendrick lamar",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "bohemian rhapsody",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "the longest day",
+  "tags": [
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "new order",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "old town road",
+  "tags": [
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "21 savage",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "50 cent",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "7 rings",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "last christmas",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "this is america",
+  "tags": [
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "5 seconds of summer",
+  "tags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "top gun",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "hotel california",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "10cc",
+  "tags": [
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "rosalia",
+  "tags": [
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "rammstein",
+  "tags": [
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "greatest hits",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "30 seconds to mars",
+  "tags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "under pressure",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "over the rainbow",
+  "tags": [
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "more than a feeling",
+  "tags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "favorite worst nightmare",
+  "tags": [
+   "O",
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "never gonna give you up",
+  "tags": [
+   "O",
+   "O",
+   "F",
+   "F",
+   "F"
+  ],
+  "plan": null
+ },
+ {
+  "query": "love story",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ },
+ {
+  "query": "lose yourself",
+  "tags": [
+   "F",
+   "F"
+  ],
+  "plan": null
+ },
+ {
+  "query": "99 problems",
+  "tags": [
+   "O",
+   "O"
+  ],
+  "plan": null
+ }
+]

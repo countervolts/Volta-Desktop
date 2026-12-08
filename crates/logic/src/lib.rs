@@ -21,6 +21,8 @@ pub mod mix_analysis;
 pub mod mix_automation;
 pub mod mix_metrics;
 pub mod mix_synth;
+pub mod query_model;
+pub mod quick_search;
 pub mod mix_planner;
 pub mod mix_planner_legacy;
 pub mod model;

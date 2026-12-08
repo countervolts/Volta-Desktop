@@ -124,6 +124,7 @@ pub enum Dialog {
 pub enum FocusTarget {
     Search,
     Filter,
+    Spotlight,
 }
 
 /// The inspector panel (`panel` in App.tsx).
@@ -216,6 +217,9 @@ pub struct AppState {
     /// The open dropdown / context menu.
     pub menu: Option<crate::components::menu::OpenMenu>,
     pub dialog: Option<Dialog>,
+    /// The quick-search bar opened with S on the full player.
+    pub spotlight: Option<crate::components::spotlight::Spotlight>,
+    pub spotlight_cache: crate::components::spotlight::SpotlightCache,
     /// Favorite changes made this session, by song / album / artist id.
     pub favorite_overrides: HashMap<String, bool>,
     /// `volta-pins:<server>:<user>`.
@@ -471,6 +475,8 @@ impl AppState {
             full_player_open: false,
             menu: None,
             dialog: None,
+            spotlight: None,
+            spotlight_cache: Default::default(),
             favorite_overrides: HashMap::new(),
             pins: Vec::new(),
             pin_added: None,
@@ -1459,8 +1465,19 @@ impl AppState {
         cx.notify();
     }
 
-    /// Reloads the current route ("Refresh view").
+    /// Reloads the current route ("Refresh view"). A local library is scanned again first, so
+    /// new, renamed and removed files show up; the view reloads once the scan finishes.
     pub fn refresh(&mut self, cx: &mut Context<Self>) {
+        if self.is_local() {
+            let folder = self.storage.get(volta_services::local::LOCAL_DIRECTORY_KEY);
+            if !folder.is_empty() {
+                if !self.local.busy {
+                    self.scan_local(std::path::PathBuf::from(folder), false, cx);
+                }
+                return;
+            }
+        }
+        self.spotlight_cache = Default::default();
         if self.route().page == Page::Home {
             self.load_home(cx);
         } else {

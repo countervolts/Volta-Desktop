@@ -18,6 +18,7 @@ pub mod range;
 pub mod svg_raster;
 pub mod select;
 pub mod sidebar;
+pub mod spotlight;
 pub mod track_table;
 pub mod ui;
 pub mod window_chrome;

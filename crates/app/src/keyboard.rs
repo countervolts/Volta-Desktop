@@ -83,6 +83,35 @@ pub fn handle(state: &Entity<AppState>, keystroke: &Keystroke, typing: bool, win
         state.update(cx, |s, cx| s.record_shortcut(pressed, cx));
         return true;
     }
+    // Quick search owns the arrows and Escape while open.
+    if state.read(cx).spotlight.is_some() {
+        match keystroke.key.as_str() {
+            "down" => state.update(cx, |s, cx| s.spotlight_move(1, cx)),
+            "up" => state.update(cx, |s, cx| s.spotlight_move(-1, cx)),
+            "escape" => state.update(cx, |s, cx| s.close_spotlight(cx)),
+            // → on an album moves into its track list on the right; ← moves back to the results.
+            "right" if state.read(cx).spotlight_can_enter() => state.update(cx, |s, cx| s.spotlight_enter_tracks(cx)),
+            "left" if state.read(cx).spotlight_in_tracks() => state.update(cx, |s, cx| s.spotlight_leave_tracks(cx)),
+            "enter" => {
+                let mode = crate::components::spotlight::PickMode::from_modifiers(&keystroke.modifiers);
+                state.update(cx, |s, cx| s.spotlight_activate(mode, cx));
+            }
+            _ => return false,
+        }
+        return true;
+    }
+    // S on the full-screen player opens quick search (instead of shuffle).
+    {
+        let m = &keystroke.modifiers;
+        let plain = !(m.control || m.platform || m.alt || m.shift);
+        let s = state.read(cx);
+        if plain && !typing && keystroke.key == "s" && s.full_player_open && s.dialog.is_none() && s.menu.is_none()
+            && s.player.read(cx).current_song().is_some()
+        {
+            state.update(cx, |s, cx| s.open_spotlight(cx));
+            return true;
+        }
+    }
     let bindings = state.read(cx).shortcuts.clone();
     let Some((id, binding)) = bindings.iter().find(|(_, b)| *b == pressed) else { return false };
     // Menus and dialogs keep their keys; Escape still closes them.
@@ -178,6 +207,7 @@ pub fn handle(state: &Entity<AppState>, keystroke: &Keystroke, typing: bool, win
             s.menu = None;
             s.open_select = None;
             s.dialog = None;
+            s.spotlight = None;
             cx.notify();
         }),
         _ => return false,

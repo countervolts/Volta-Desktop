@@ -25,6 +25,7 @@ pub struct Shell {
     filter: Entity<InputState>,
     filter_placeholder: String,
     search: Entity<InputState>,
+    spotlight_input: Entity<InputState>,
     last_page: Option<Page>,
     /// Route + loading state the page entrance animation is keyed on.
     page_key: Option<(Page, Option<String>, bool)>,
@@ -45,6 +46,30 @@ pub struct Shell {
 impl Shell {
     pub fn new(state: Entity<AppState>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         cx.observe(&state, |_, _, cx| cx.notify()).detach();
+        // Quick search takes ← and → for its track list before the text field can move its caret.
+        // Interceptors run ahead of the field's own key bindings, and stopping the key here also
+        // keeps it from the shell's key handler, so the move is made right here.
+        {
+            let state = state.clone();
+            cx.intercept_keystrokes(move |event, _, cx| {
+                let m = &event.keystroke.modifiers;
+                if m.control || m.platform || m.alt || m.shift {
+                    return;
+                }
+                match event.keystroke.key.as_str() {
+                    "left" if state.read(cx).spotlight_in_tracks() => {
+                        state.update(cx, |s, cx| s.spotlight_leave_tracks(cx));
+                        cx.stop_propagation();
+                    }
+                    "right" if state.read(cx).spotlight_can_enter() => {
+                        state.update(cx, |s, cx| s.spotlight_enter_tracks(cx));
+                        cx.stop_propagation();
+                    }
+                    _ => {}
+                }
+            })
+            .detach();
+        }
         let dock = cx.new(|cx| PlaybackDock::new(state.clone(), cx));
         let filter = cx.new(|cx| InputState::new(window, cx).placeholder("Filter"));
         cx.subscribe(&filter, |this, input, event: &InputEvent, cx| {
@@ -69,6 +94,19 @@ impl Shell {
             _ => {}
         })
         .detach();
+        let spotlight_input = cx.new(|cx| InputState::new(window, cx).placeholder("Search music"));
+        cx.subscribe_in(&spotlight_input, window, |this, input, event: &InputEvent, window, cx| match event {
+            InputEvent::Change => {
+                let value = input.read(cx).value().to_string();
+                this.state.update(cx, |state, cx| state.spotlight_set_query(value, cx));
+            }
+            InputEvent::PressEnter { .. } => {
+                let mode = crate::components::spotlight::PickMode::from_modifiers(&window.modifiers());
+                this.state.update(cx, |state, cx| state.spotlight_activate(mode, cx))
+            }
+            _ => {}
+        })
+        .detach();
         let lyrics = cx.new(|cx| crate::components::lyrics_view::LyricsView::new(state.clone(), cx));
         let folder_search = cx.new(|cx| InputState::new(window, cx).placeholder("Search"));
         cx.observe(&folder_search, |_, _, cx| cx.notify()).detach();
@@ -86,6 +124,7 @@ impl Shell {
             filter,
             filter_placeholder: "Filter".into(),
             search,
+            spotlight_input,
             last_page: None,
             page_key: None,
             page_nonce: 0,
@@ -421,6 +460,10 @@ impl Render for Shell {
             let input = match target {
                 crate::app_state::FocusTarget::Search => &self.search,
                 crate::app_state::FocusTarget::Filter => &self.filter,
+                crate::app_state::FocusTarget::Spotlight => {
+                    self.spotlight_input.update(cx, |input, cx| input.set_value("", window, cx));
+                    &self.spotlight_input
+                }
             };
             let handle = gpui::Focusable::focus_handle(input.read(cx), cx);
             window.focus(&handle, cx);
@@ -430,6 +473,13 @@ impl Render for Shell {
         }
         if self.state.update(cx, |s, _| std::mem::take(&mut s.folder_clear_search)) {
             self.folder_search.update(cx, |input, cx| input.set_value("", window, cx));
+        }
+        // Closing quick search hands the keys back to the shell.
+        if self.state.read(cx).spotlight.is_none() {
+            let handle = gpui::Focusable::focus_handle(self.spotlight_input.read(cx), cx);
+            if handle.is_focused(window) {
+                window.focus(&self.focus, cx);
+            }
         }
         // Keys go to the shell when no field has focus.
         if window.focused(cx).is_none() {
@@ -569,6 +619,7 @@ impl Render for Shell {
         let text_fields: Vec<gpui::FocusHandle> = [
             &self.filter,
             &self.search,
+            &self.spotlight_input,
             &self.dialog_inputs.name,
             &self.dialog_inputs.comment,
             &self.dialog_inputs.shortcut_query,
@@ -607,7 +658,9 @@ impl Render for Shell {
                 let open = self.state.read(cx).full_player_open
                     && self.state.read(cx).player.read(cx).current_song().is_some();
                 if !open {
-                    self.full_player = None;
+                    if let Some(player) = self.full_player.take() {
+                        player.update(cx, |player, cx| player.release(cx));
+                    }
                 }
                 open.then(|| {
                     let state = self.state.clone();
@@ -621,6 +674,7 @@ impl Render for Shell {
             .children(crate::components::notifications::render(&self.state, cx))
             .children(crate::components::scale_preview::render(&self.state, cx))
             .children(crate::views::dialogs::render(&self.state, &self.dialog_inputs, cx))
+            .children(crate::components::spotlight::render(&self.state, &self.spotlight_input, cx))
             .children(crate::components::menu::render(&self.state, cx))
             .when(mobile_open, |d| {
                 let close = self.state.clone();

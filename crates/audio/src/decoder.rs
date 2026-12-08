@@ -19,7 +19,7 @@ use symphonia::core::codecs::registry::CodecRegistry;
 use symphonia::core::errors::Error as SymError;
 use symphonia::core::formats::probe::Hint;
 use symphonia::core::formats::{FormatOptions, FormatReader, SeekMode, SeekTo, TrackType};
-use symphonia::core::io::{MediaSource, MediaSourceStream};
+use symphonia::core::io::{MediaSource, MediaSourceStream, MediaSourceStreamOptions};
 use symphonia::core::meta::MetadataOptions;
 use symphonia::core::units::Time;
 
@@ -28,7 +28,11 @@ use crate::http_source::HttpSource;
 /// Output channels carried through the rings. The callback maps to the device.
 pub const RING_CHANNELS: usize = 2;
 /// Seconds of decoded audio buffered ahead of the callback.
-const RING_SECONDS: usize = 4;
+/// Twelve seconds ride out a busy CPU or a slow disk: the decoder can stall that long before
+/// the music does.
+const RING_SECONDS: usize = 12;
+/// Read-ahead between the file and the decoder (symphonia's default is 64 KiB).
+const READ_AHEAD: usize = 1 << 20;
 const RESAMPLE_CHUNK: usize = 1024;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -135,7 +139,7 @@ pub fn probe_duration(path: &std::path::Path) -> Option<f64> {
 
 impl Pipeline {
     fn open(source: Box<dyn MediaSource>, extension: Option<&str>, device_rate: u32) -> Result<(Self, Option<f64>), String> {
-        let mss = MediaSourceStream::new(source, Default::default());
+        let mss = MediaSourceStream::new(source, MediaSourceStreamOptions { buffer_len: READ_AHEAD });
         let mut hint = Hint::new();
         if let Some(ext) = extension {
             hint.with_extension(ext);

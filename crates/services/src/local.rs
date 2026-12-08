@@ -108,7 +108,8 @@ pub fn scan_directory(root: &Path, cache: &MetadataCache, overrides: &HashMap<St
     let walked = started.elapsed();
     let tracks: Vec<ScannedTrack> = pool(&audio, |(path, rel, size, modified)| {
         let mut metadata = match cache.get(rel) {
-            Some(hit) if hit.size == *size as f64 && hit.last_modified == *modified => {
+            // A cached entry without a track number predates TRACKNUMBER support: read the tags again.
+            Some(hit) if hit.size == *size as f64 && hit.last_modified == *modified && hit.metadata.track.is_some() => {
                 cached.fetch_add(1, Relaxed);
                 hit.metadata.clone()
             }
