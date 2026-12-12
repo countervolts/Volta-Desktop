@@ -19,3 +19,4 @@ log.workspace = true
 thiserror.workspace = true
 url.workspace = true
 walkdir = "2.5"
+discord-rich-presence = "1.1.0"

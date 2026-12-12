@@ -12,6 +12,7 @@ mod infinite;
 mod keyboard;
 mod local;
 mod logs;
+mod discord_presence;
 mod media_controls;
 mod paging;
 mod perf_log;

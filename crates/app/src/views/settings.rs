@@ -200,6 +200,9 @@ fn set_pref(state: &Entity<AppState>, key: &str, value: &str, cx: &mut App) {
         if key == keys::TRANSITION_MODE_KEY || key == keys::CROSSFADE_KEY || key == keys::AUTOMIX_ALBUMS_KEY {
             s.sync_transition(cx);
         }
+        if key == keys::DISCORD_PRESENCE_KEY {
+            s.sync_discord_presence(cx);
+        }
         // Turning tracking off empties the profile; turning it on reads it back.
         if key == keys::LISTENING_HISTORY_ENABLED_KEY {
             if value == "false" {
@@ -562,6 +565,8 @@ fn playback(state: &Entity<AppState>, tokens: &Tokens, cx: &mut App) -> AnyEleme
 fn privacy(state: &Entity<AppState>, tokens: &Tokens, cx: &mut App) -> AnyElement {
     let external = pref(state, keys::EXTERNAL_LYRICS_KEY, cx) != "false";
     let history = pref(state, keys::LISTENING_HISTORY_ENABLED_KEY, cx) != "false";
+    let discord = pref(state, keys::DISCORD_PRESENCE_KEY, cx) == "true";
+    let s_discord = state.clone();
     let update_check = pref(state, keys::UPDATE_CHECK_KEY, cx) != "false";
     let checking = state.read(cx).update_checking;
     let (s7, s8) = (state.clone(), state.clone());
@@ -642,6 +647,16 @@ fn privacy(state: &Entity<AppState>, tokens: &Tokens, cx: &mut App) -> AnyElemen
                 "When your server has no lyrics, look up song metadata with LRCLIB.",
                 checkbox("external-lyrics", external, tokens, move |v, cx| {
                     set_pref(&s1, keys::EXTERNAL_LYRICS_KEY, if v { "true" } else { "false" }, cx)
+                }),
+            ),
+            row(
+                tokens,
+                "indigo",
+                "message-square-text",
+                "Discord Rich Presence",
+                "Show the song you are playing on your Discord profile. Off by default. Discord can only load public images, so the cover is found by sending the artist and album names to Deezer or iTunes.",
+                checkbox("discord-presence", discord, tokens, move |v, cx| {
+                    set_pref(&s_discord, keys::DISCORD_PRESENCE_KEY, if v { "true" } else { "false" }, cx)
                 }),
             ),
             row(

@@ -261,6 +261,8 @@ pub struct AppState {
     pub selection: crate::views::selection::Selection,
     /// OS media controls, once the window exists.
     pub media: Option<crate::media_controls::MediaSession>,
+    /// Discord Rich Presence; `Some` only while the setting is on.
+    pub discord: crate::discord_presence::Discord,
     /// The last playback snapshot written (`volta-last-played:…`).
     pub last_snapshot: String,
     pub stats_period: volta_logic::listening_stats::StatsPeriod,
@@ -430,6 +432,7 @@ impl AppState {
             state.check_infinite_play(cx);
             state.save_playback_snapshot(cx);
             state.sync_media_session(cx);
+            state.sync_discord_presence(cx);
             state.prime_automix_analysis(cx);
         })
         .detach();
@@ -492,6 +495,7 @@ impl AppState {
             infinite: Default::default(),
             last_snapshot: String::new(),
             media: None,
+            discord: Default::default(),
             selection: Default::default(),
             paging: Default::default(),
             page_memory: Default::default(),

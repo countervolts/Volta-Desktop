@@ -1,5 +1,6 @@
 //! I/O services for the Volta desktop app.
 
+pub mod discord;
 pub mod local;
 pub mod lrclib;
 pub mod metrics;

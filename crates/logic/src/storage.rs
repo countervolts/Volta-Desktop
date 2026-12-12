@@ -17,6 +17,8 @@ pub const REMEMBERED_CREDENTIALS_KEY: &str = "volta-remembered-credentials";
 /// Session-only (sessionStorage on the web).
 pub const SESSION_CREDENTIALS_KEY: &str = "volta-session-credentials";
 pub const INTERFACE_SCALE_KEY: &str = "volta-interface-scale";
+/// Native-only: "true" shows the current song as a Discord Rich Presence (default off).
+pub const DISCORD_PRESENCE_KEY: &str = "volta-discord-presence";
 pub const EXTERNAL_LYRICS_KEY: &str = "volta-external-lyrics";
 pub const LYRICS_BLUR_KEY: &str = "volta-lyrics-blur";
 pub const INFINITE_PLAY_COUNT_KEY: &str = "volta-infinite-play-count";
