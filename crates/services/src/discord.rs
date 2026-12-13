@@ -117,7 +117,8 @@ fn run(app_id: String, rx: Receiver<Command>) {
 fn send(client: &mut DiscordIpcClient, presence: &Presence, art: Option<&str>) -> Result<(), discord_rich_presence::error::Error> {
     // Discord needs at least two characters in every text field.
     let pad = |s: &str| if s.chars().count() < 2 { format!("{s} \u{200b}") } else { s.to_string() };
-    let artist = if presence.artist.is_empty() { "Unknown artist" } else { presence.artist.as_str() };
+    let main_artist = primary_artist(&presence.artist);
+    let artist = if main_artist.is_empty() { "Unknown artist" } else { main_artist.as_str() };
     let state = if presence.playing { artist.to_string() } else { format!("{artist} \u{b7} Paused") };
     let details = pad(&presence.title);
     let state = pad(&state);
