@@ -37,7 +37,7 @@ const OPEN_MS: u64 = 170;
 const TRACK_H: f32 = 26.0;
 const TRACKS_VIEW: f32 = 286.0;
 const TRACKS_CHROME: f32 = 10.0;
-const ROW_H: f32 = 48.0;
+const ROW_H: f32 = 52.0;
 const HEADER_H: f32 = 28.0;
 const WIDE: f32 = 880.0;
 const NARROW: f32 = 680.0;
@@ -914,6 +914,7 @@ impl AppState {
 fn section_label(text: SharedString, tokens: &theme::Tokens) -> AnyElement {
     div()
         .h(sz(HEADER_H))
+        .flex_none()
         .flex()
         .items_end()
         .px(sz(20.0))
@@ -1207,10 +1208,11 @@ pub fn render(state: &Entity<AppState>, input: &Entity<InputState>, cx: &mut App
         let row = div()
             .id(("spotlight-hit", i))
             .flex()
+            .flex_none()
             .items_center()
-            .gap(sz(12.0))
+            .gap(sz(14.0))
             .mx(sz(8.0))
-            .px(sz(10.0))
+            .px(sz(14.0))
             .h(sz(ROW_H))
             .rounded(sz(12.0))
             .cursor_pointer()
@@ -1226,7 +1228,7 @@ pub fn render(state: &Entity<AppState>, input: &Entity<InputState>, cx: &mut App
             })
             .child(
                 div()
-                    .size(sz(34.0))
+                    .size(sz(36.0))
                     .flex_none()
                     .overflow_hidden()
                     .flex()
@@ -1241,6 +1243,10 @@ pub fn render(state: &Entity<AppState>, input: &Entity<InputState>, cx: &mut App
                 div()
                     .flex_1()
                     .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .justify_center()
+                    .gap(sz(2.0))
                     .child(line(title).text_size(sz(14.0)).font_weight(FontWeight::MEDIUM))
                     .child(
                         line(subtitle)
